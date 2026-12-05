@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock | Medicine Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="logo">✚</span>
+            <div>
+                <h2>MediStock</h2>
+                <small>Inventory Manager</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#inventory">▣ Medicine Inventory</a>
+            <a href="#alerts">⚠ Stock Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>MEDISTOCK v1.0</p>
+            <small>Smart Inventory Management</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your medicine inventory efficiently.</p>
+            </div>
+            <div class="profile">
+                <span>👤</span>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Inventory Manager</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats" id="dashboard">
+            <div class="stat-card">
+                <div class="stat-icon blue">▣</div>
+                <p>Total Medicines</p>
+                <h2 id="totalMedicines">0</h2>
+                <small>Registered products</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <p>Total Stock Units</p>
+                <h2 id="totalStock">0</h2>
+                <small>Available units</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠</div>
+                <p>Low Stock Items</p>
+                <h2 id="lowStock">0</h2>
+                <small>Require restocking</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">⌛</div>
+                <p>Expired Medicines</p>
+                <h2 id="expiredStock">0</h2>
+                <small>Past expiry date</small>
+            </div>
+        </section>
+
+        <section class="content-card" id="inventory">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Medicine Inventory</h2>
+                    <p>View and manage all medicines.</p>
+                </div>
+                <button class="primary-btn" onclick="openForm()">
+                    + Add Medicine
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="searchInput"
+                    placeholder="🔍 Search medicine...">
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Tablet">Tablet</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Injection">Injection</option>
+                    <option value="Capsule">Capsule</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Available">Available</option>
+                    <option value="Low Stock">Low Stock</option>
+                    <option value="Expired">Expired</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price (₹)</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineTable"></tbody>
+                </table>
+            </div>
+
+            <p class="empty-message" id="emptyMessage">
+                No medicines found. Add your first medicine!
+            </p>
+        </section>
+
+        <section class="content-card alerts-card" id="alerts">
+            <div class="section-heading">
+                <div>
+                    <h2>Inventory Alerts</h2>
+                    <p>Medicines that need your attention.</p>
+                </div>
+            </div>
+            <div id="alertList"></div>
+        </section>
+
+    </main>
+
+    <!-- Add/Edit Medicine Modal -->
+    <div class="modal" id="medicineModal">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <div>
+                    <h2 id="modalTitle">Add New Medicine</h2>
+                    <p>Enter medicine details below.</p>
+                </div>
+                <button class="close-btn" onclick="closeForm()">×</button>
+            </div>
+
+            <form id="medicineForm">
+                <input type="hidden" id="medicineId">
+
+                <label>Medicine Name</label>
+                <input type="text" id="name" placeholder="e.g. Paracetamol" required>
+
+                <div class="form-row">
+                    <div>
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Tablet</option>
+                            <option>Syrup</option>
+                            <option>Injection</option>
+                            <option>Capsule</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Price per unit (₹)</label>
+                        <input type="number" id="price" min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Expiry Date</label>
+                        <input type="date" id="expiry" required>
+                    </div>
+                </div>
+
+                <label>Supplier Name</label>
+                <input type="text" id="supplier" placeholder="Enter supplier name">
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeForm()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="primary-btn">
+                        Save Medicine
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
